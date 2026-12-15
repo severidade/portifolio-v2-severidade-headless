@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Footer from "../Components/organisms/Footer";
-import NavBar from "../Components/organisms/NavBar";
 
 export default function NotFound() {
   useEffect(() => {
@@ -10,8 +9,6 @@ export default function NotFound() {
 
   return (
     <>
-      <NavBar />
-
       <main style={{ width: "100%" }}>
         <section
           style={{

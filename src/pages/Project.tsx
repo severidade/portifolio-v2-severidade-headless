@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import Footer from "../Components/organisms/Footer";
-import NavBar from "../Components/organisms/NavBar";
 import { getProjetoBySlug } from "../services/api";
 import {
   atualizarMetaTag,
@@ -117,8 +116,6 @@ export default function Project() {
 
   return (
     <>
-      <NavBar />
-
       <main style={{ width: "100%" }}>
         {carregando && (
           <section style={{ paddingInline: "1.5rem", textAlign: "center" }}>

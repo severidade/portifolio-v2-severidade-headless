@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import Footer from "../Components/organisms/Footer";
-import NavBar from "../Components/organisms/NavBar";
 import { getProjetos } from "../services/api";
 import { atualizarMetaTag } from "../utils/seo";
 import { extrairUrlImagem, getAvatar150 } from "../utils/customFields";
@@ -33,8 +32,6 @@ export default function Projects() {
 
   return (
     <>
-      <NavBar />
-
       <main style={{ width: "100%" }}>
         <section style={{ width: "100%", paddingInline: "1.5rem" }}>
           <h1 className="title">Projetos</h1>
