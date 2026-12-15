@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import Footer from "../Components/organisms/Footer";
-import NavBar from "../Components/organisms/NavBar";
 import { getPaginaBySlug } from "../services/api";
 import { atualizarMetaTag } from "../utils/seo";
 
@@ -31,8 +30,6 @@ export default function Home() {
 
   return (
     <>
-      <NavBar />
-
       <main style={{ width: "100%" }}>
         <section
           style={{

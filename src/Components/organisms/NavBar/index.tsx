@@ -1,5 +1,6 @@
 // import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getSocialLinks } from "../../../services/api";
 import { extrairSocialLinks } from "../../../utils/customFields";
@@ -20,6 +21,11 @@ export default function NavBar() {
   });
 
   const socialLinks = extrairSocialLinks(socialData, REDES_NAVBAR);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setMenuOpen(!menuOpen);
+  };
   // useEffect(() => {
   //   if (!socialData) return;
   //   console.log("1. Bruto da API (socialData):", socialData);
@@ -29,57 +35,15 @@ export default function NavBar() {
 
   return (
     <header className={styles.navbar_container}>
-      {/* <nav
-        aria-label="Navegação principal"
-        style={{
-          display: "flex",
-          gap: "2rem",
-          justifyContent: "center",
-          fontSize: "1.6rem",
-        }}
+      <button
+        className={`${styles.menu} ${menuOpen ? styles.open : ""}`}
+        aria-label={menuOpen ? "Menu aberto 👀" : "Menu fechado 🙈"}
+        title={menuOpen ? "Fechar menu ❌" : "Abrir menu 🍔"}
+        onClick={toggleMenu}
       >
-        <NavLink
-          to="/"
-          end
-          style={({ isActive }) => ({
-            color: isActive
-              ? "var(--color-title-primary)"
-              : "var(--color-light-gray)",
-            fontWeight: isActive ? 600 : 400,
-            textDecoration: "none",
-          })}
-        >
-          Home
-        </NavLink>
+        <span className={styles.dot} aria-hidden="true" />
+      </button>
 
-        <NavLink
-          to="/projetos"
-          style={({ isActive }) => ({
-            color: isActive
-              ? "var(--color-title-primary)"
-              : "var(--color-light-gray)",
-            fontWeight: isActive ? 600 : 400,
-            textDecoration: "none",
-          })}
-        >
-          Projetos
-        </NavLink>
-      </nav> */}
-
-      {/* <ul className="container_social">
-          {socialLinks.map((item) => (
-            <li key={item.name}>
-              <a
-                className={item.name.toLowerCase()}
-                target="_blank"
-                href={item.href}
-                rel="noreferrer"
-              >
-                {item.name}
-              </a>
-            </li>
-          ))}
-        </ul> */}
       <Link to={"/"} className={styles.logotipo}>
         Marco <span>Severo</span>
       </Link>
@@ -94,6 +58,47 @@ export default function NavBar() {
       </ul>
 
       <div className={styles.contexto_pais}>Brasil</div>
+
+      <nav
+        className={`${styles.menu_options} ${menuOpen ? styles.open : ""}`}
+        // onTouchStart={handleTouchStart}
+        // onTouchMove={handleTouchMove}
+      >
+        <button
+          className={styles.close_menu}
+          onClick={toggleMenu}
+          aria-label={menuOpen ? "Menu aberto 👀" : "Menu fechado 🙈"}
+          title={menuOpen ? "Fechar menu ❌" : "Abrir menu 🍔"}
+        >
+          close
+        </button>
+        <NavLink
+          to="/"
+          end
+          className={({ isActive }) =>
+            `${styles.nav_item} ${isActive ? styles.active : ""}`
+          }
+          onClick={toggleMenu}
+        >
+          Home
+        </NavLink>
+        <NavLink
+          to="/projetos"
+          onClick={toggleMenu}
+          className={({ isActive }) =>
+            `${styles.nav_item} ${isActive ? styles.active : ""}`
+          }
+        >
+          Projetos
+        </NavLink>
+      </nav>
     </header>
   );
 }
+
+
+// "O botão que controla a abertura e o fechamento do menu precisa alternar as classes CSS de forma dinâmica. Para isso, importei o hook useState do React e criei o estado menuOpen junto com a função atualizadora setMenuOpen, iniciando como false para que o menu comece sempre fechado.
+
+// Em seguida, criei a função toggleMenu, que é disparada no evento onClick do botão. Toda vez que ela executa, chama setMenuOpen(!menuOpen), invertendo o valor booleano atual — se estava false, passa para true, e vice-versa.
+
+// Por fim, no className do botão, combinei uma template string do JavaScript com um operador ternário dentro do JSX: a classe base styles.menu fica sempre aplicada e, logo após o espaço, o ternário avalia menuOpen ? styles.open : "". Quando menuOpen é true, ele adiciona a classe styles.open para ativar a animação; quando é false, retorna uma string vazia."
