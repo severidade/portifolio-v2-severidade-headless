@@ -1,0 +1,50 @@
+.navbar_container {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: var(--grid_nav_width);
+  min-height: 582px;
+  background-color: var(--cor_primaria_light);
+  padding: var(--grid_gap) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: var(--grid_gap);
+  z-index: 9;
+}
+
+.logotipo {
+  font-family: 'Jost', sans-serif;
+  text-transform: uppercase;
+  font-size: 38px;
+  writing-mode: tb-rl;
+  transform: rotate(-180deg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 200;
+  color: var(--cor_primaria_dark);
+  border: solid 1px var(--color-title-primary);
+  width: 100%;
+}
+
+.logotipo > span {
+  font-weight: 800;
+}
+
+.contexto_pais {
+  font-family: 'Italiana', serif;
+  text-transform: uppercase;
+  text-align: center;
+  position: relative;
+  color: black;
+}
+
+.container_social {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: solid 1px tomato;
+}

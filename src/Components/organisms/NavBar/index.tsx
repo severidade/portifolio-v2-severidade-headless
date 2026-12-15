@@ -1,9 +1,10 @@
 // import { useEffect } from "react";
-import { NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getSocialLinks } from "../../../services/api";
 import { extrairSocialLinks } from "../../../utils/customFields";
 import SocialLink from "../../atoms/SocialLink";
+import styles from "./styles.module.css";
 
 const REDES_NAVBAR = [
   { key: "social_linkedin", fallbackName: "Linkedin" },
@@ -27,8 +28,8 @@ export default function NavBar() {
   // }, [socialData, socialLinks]);
 
   return (
-    <header style={{ marginBottom: "3rem" }}>
-      <nav
+    <header className={styles.navbar_container}>
+      {/* <nav
         aria-label="Navegação principal"
         style={{
           display: "flex",
@@ -63,10 +64,9 @@ export default function NavBar() {
         >
           Projetos
         </NavLink>
-      </nav>
+      </nav> */}
 
-      <div>
-        {/* <ul className="container_social">
+      {/* <ul className="container_social">
           {socialLinks.map((item) => (
             <li key={item.name}>
               <a
@@ -80,17 +80,20 @@ export default function NavBar() {
             </li>
           ))}
         </ul> */}
+      <Link to={"/"} className={styles.logotipo}>
+        Marco <span>Severo</span>
+      </Link>
 
-        <ul className="container_social">
-          {socialLinks.map((item) => (
-            <li key={item.name}>
-              {/* Átomo SocialLink: `variant` (navbar ou footer) é opcional e assume "navbar" por padrão */}
-              <SocialLink name={item.name} href={item.href} variant="navbar" />
-            </li>
-          ))}
-        </ul>
-        <div className="contexto_pais">Brasil</div>
-      </div>
+      <ul className={styles.container_social}>
+        {socialLinks.map((item) => (
+          <li key={item.name}>
+            {/* Átomo SocialLink: `variant` (navbar ou footer) é opcional e assume "navbar" por padrão */}
+            <SocialLink name={item.name} href={item.href} variant="navbar" />
+          </li>
+        ))}
+      </ul>
+
+      <div className={styles.contexto_pais}>Brasil</div>
     </header>
   );
 }
