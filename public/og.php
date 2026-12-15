@@ -3,7 +3,7 @@ header('Content-Type: text/html; charset=utf-8');
 
 $slug = isset($_GET['slug']) ? preg_replace('/[^a-zA-Z0-9\-_]/', '', $_GET['slug']) : '';
 $protocolo = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-$host = $_SERVER['HTTP_HOST'] ?? 'portfoliocms.severidade.com.br';
+$host = $_SERVER['HTTP_HOST'] ?? 'portifoliov2.severidade.com.br';
 $urlPagina = $protocolo . '://' . $host . '/projetos/' . $slug;
 
 $titulo = 'Projetos — Marco Severo';
