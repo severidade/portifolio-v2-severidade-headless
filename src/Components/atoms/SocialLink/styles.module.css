@@ -1,0 +1,19 @@
+.navbar, .footer {
+  display: block;
+  width: 50px;
+  height: 50px;
+  overflow: hidden;
+  text-indent: -9999px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 80%;
+}
+
+.linkedin.navbar { background-image: url(/img/social/linkedin.svg); }
+.github.navbar   { background-image: url(/img/social/GitHub.png); }
+.codepen.navbar  { background-image: url(/img/social/codpen.svg); }
+.behance.navbar  { background-image: url(/img/social/behance.svg); }
+
+
+/* .linkedin.navbar, .github.navbar, .codepen.navbar { background-color: blue; }
+.linkedin.footer, .github.footer, .codepen.footer, .behance.footer  { background-color: tomato; } */
