@@ -1,6 +1,6 @@
 // import { useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getSocialLinks } from "../../../services/api";
 import { extrairSocialLinks } from "../../../utils/customFields";
@@ -32,6 +32,53 @@ export default function NavBar() {
   //   console.log("2. Campos ACF (socialData.acf):", socialData.acf);
   //   console.log("3. Array final montado (socialLinks):", socialLinks);
   // }, [socialData, socialLinks]);
+
+  useEffect(() => {
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      const touchEndX = e.changedTouches[0].clientX;
+      const touchEndY = e.changedTouches[0].clientY;
+
+      const deltaX = touchEndX - touchStartX;
+      const deltaY = touchEndY - touchStartY;
+
+      // Ignora se o movimento foi mais vertical (scroll) do que horizontal
+      if (Math.abs(deltaX) <= Math.abs(deltaY)) return;
+
+      // Arrastou da esquerda para a direita (> 50px) -> abre
+      if (deltaX > 10) {
+        setMenuOpen(true);
+      }
+
+      // Arrastou da direita para a esquerda (< -50px) -> fecha
+      if (deltaX < -10) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchend", handleTouchEnd, { passive: true });
+
+    return () => {
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchend", handleTouchEnd);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   return (
     <header className={styles.navbar_container}>
