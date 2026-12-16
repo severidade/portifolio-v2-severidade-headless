@@ -1,11 +1,13 @@
 // import { useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getSocialLinks } from "../../../services/api";
 import { extrairSocialLinks } from "../../../utils/customFields";
 import SocialLink from "../../atoms/SocialLink";
 import styles from "./styles.module.css";
+import { useBodyScrollLock } from "../../../hooks/useBodyScrollLock";
+import { useMenuSwipe } from "../../../hooks/useMenuSwipe";
 
 const REDES_NAVBAR = [
   { key: "social_linkedin", fallbackName: "Linkedin" },
@@ -33,59 +35,20 @@ export default function NavBar() {
   //   console.log("3. Array final montado (socialLinks):", socialLinks);
   // }, [socialData, socialLinks]);
 
-  useEffect(() => {
-    let touchStartX = 0;
-    let touchStartY = 0;
+  useMenuSwipe({
+    threshold: 10,
+    onOpen: () => setMenuOpen(true),
+    onClose: () => setMenuOpen(false),
+  });
 
-    const handleTouchStart = (e: TouchEvent) => {
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-    };
-
-    const handleTouchEnd = (e: TouchEvent) => {
-      const touchEndX = e.changedTouches[0].clientX;
-      const touchEndY = e.changedTouches[0].clientY;
-
-      const deltaX = touchEndX - touchStartX;
-      const deltaY = touchEndY - touchStartY;
-
-      // Ignora se o movimento foi mais vertical (scroll) do que horizontal
-      if (Math.abs(deltaX) <= Math.abs(deltaY)) return;
-
-      // Arrastou da esquerda para a direita (> 50px) -> abre
-      if (deltaX > 10) {
-        setMenuOpen(true);
-      }
-
-      // Arrastou da direita para a esquerda (< -50px) -> fecha
-      if (deltaX < -10) {
-        setMenuOpen(false);
-      }
-    };
-
-    window.addEventListener("touchstart", handleTouchStart, { passive: true });
-    window.addEventListener("touchend", handleTouchEnd, { passive: true });
-
-    return () => {
-      window.removeEventListener("touchstart", handleTouchStart);
-      window.removeEventListener("touchend", handleTouchEnd);
-    };
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
+  useBodyScrollLock(menuOpen);
 
   return (
     <header className={styles.navbar_container}>
       <button
         className={`${styles.menu} ${menuOpen ? styles.open : ""}`}
         aria-label={menuOpen ? "Menu aberto 👀" : "Menu fechado 🙈"}
-        title={menuOpen ? "Fechar menu ❌" : "Abrir menu 🍔"}
+        // title={menuOpen ? "Fechar menu ❌" : "Abrir menu 🍔"}
         onClick={toggleMenu}
       >
         <span className={styles.dot} aria-hidden="true" />
@@ -106,16 +69,12 @@ export default function NavBar() {
 
       <div className={styles.contexto_pais}>Brasil</div>
 
-      <nav
-        className={`${styles.menu_options} ${menuOpen ? styles.open : ""}`}
-        // onTouchStart={handleTouchStart}
-        // onTouchMove={handleTouchMove}
-      >
+      <nav className={`${styles.menu_options} ${menuOpen ? styles.open : ""}`}>
         <button
           className={styles.close_menu}
           onClick={toggleMenu}
           aria-label={menuOpen ? "Menu aberto 👀" : "Menu fechado 🙈"}
-          title={menuOpen ? "Fechar menu ❌" : "Abrir menu 🍔"}
+          // title={menuOpen ? "Fechar menu ❌" : "Abrir menu 🍔"}
         >
           close
         </button>
@@ -142,7 +101,6 @@ export default function NavBar() {
     </header>
   );
 }
-
 
 // "O botão que controla a abertura e o fechamento do menu precisa alternar as classes CSS de forma dinâmica. Para isso, importei o hook useState do React e criei o estado menuOpen junto com a função atualizadora setMenuOpen, iniciando como false para que o menu comece sempre fechado.
 
