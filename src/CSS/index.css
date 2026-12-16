@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&family=Italiana&family=Jost:wght@200;800&family=Vollkorn:ital,wght@1,700&display=swap');
-@import url(https://db.onlinewebfonts.com/c/5f674c12e20e0d3d4fbcc77a61aed868?family=WT+Skrappa+Roman);
+/* @import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&family=Italiana&family=Jost:wght@200;800&family=Vollkorn:ital,wght@1,700&display=swap"); */
+/* @import url(https://db.onlinewebfonts.com/c/5f674c12e20e0d3d4fbcc77a61aed868?family=WT+Skrappa+Roman); */
 
 :root {
   --font-title-primary: "Kalnia", serif;
@@ -15,7 +15,7 @@
   --grid_gap: 20px;
 
   /*Primaria*/
-  --cor_primaria_dark:  black;
+  --cor_primaria_dark: black;
   --cor_primaria_light: white;
   --cor_primaria_light_gray: #f0f0f0;
 
