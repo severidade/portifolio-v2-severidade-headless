@@ -6,6 +6,8 @@ import { getSocialLinks } from "../../../services/api";
 import { extrairSocialLinks } from "../../../utils/customFields";
 import SocialLink from "../../atoms/SocialLink";
 import styles from "./styles.module.css";
+import { useBodyScrollLock } from "../../../hooks/useBodyScrollLock";
+import { useMenuSwipe } from "../../../hooks/useMenuSwipe";
 
 const REDES_NAVBAR = [
   { key: "social_linkedin", fallbackName: "Linkedin" },
@@ -33,12 +35,20 @@ export default function NavBar() {
   //   console.log("3. Array final montado (socialLinks):", socialLinks);
   // }, [socialData, socialLinks]);
 
+  useMenuSwipe({
+    threshold: 10,
+    onOpen: () => setMenuOpen(true),
+    onClose: () => setMenuOpen(false),
+  });
+
+  useBodyScrollLock(menuOpen);
+
   return (
     <header className={styles.navbar_container}>
       <button
         className={`${styles.menu} ${menuOpen ? styles.open : ""}`}
         aria-label={menuOpen ? "Menu aberto 👀" : "Menu fechado 🙈"}
-        title={menuOpen ? "Fechar menu ❌" : "Abrir menu 🍔"}
+        // title={menuOpen ? "Fechar menu ❌" : "Abrir menu 🍔"}
         onClick={toggleMenu}
       >
         <span className={styles.dot} aria-hidden="true" />
@@ -59,16 +69,12 @@ export default function NavBar() {
 
       <div className={styles.contexto_pais}>Brasil</div>
 
-      <nav
-        className={`${styles.menu_options} ${menuOpen ? styles.open : ""}`}
-        // onTouchStart={handleTouchStart}
-        // onTouchMove={handleTouchMove}
-      >
+      <nav className={`${styles.menu_options} ${menuOpen ? styles.open : ""}`}>
         <button
           className={styles.close_menu}
           onClick={toggleMenu}
           aria-label={menuOpen ? "Menu aberto 👀" : "Menu fechado 🙈"}
-          title={menuOpen ? "Fechar menu ❌" : "Abrir menu 🍔"}
+          // title={menuOpen ? "Fechar menu ❌" : "Abrir menu 🍔"}
         >
           close
         </button>
@@ -95,7 +101,6 @@ export default function NavBar() {
     </header>
   );
 }
-
 
 // "O botão que controla a abertura e o fechamento do menu precisa alternar as classes CSS de forma dinâmica. Para isso, importei o hook useState do React e criei o estado menuOpen junto com a função atualizadora setMenuOpen, iniciando como false para que o menu comece sempre fechado.
 
