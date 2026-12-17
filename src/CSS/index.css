@@ -88,6 +88,18 @@ body::-webkit-scrollbar {
   color: var(--color-title-primary);
 }
 
+.container_project,
+.container_project_list,
+.container_contact {
+  background: url("../../public/noise.png"), var(--cor_primaria_light_gray);
+  display: grid;
+  grid-template-columns: var(--grid_nav_width) repeat(2, 2fr);
+  /* color: #f0f0f0; */
+  min-height: 100vh;
+  width: 100vw;
+}
+
+
 @media only screen and (min-width: 1024px) {
   .title {
     font-size: 5vw;
