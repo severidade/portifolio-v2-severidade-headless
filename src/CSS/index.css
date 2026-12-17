@@ -24,21 +24,37 @@
 
 html {
   font-size: 62.5%;
-  font-family: "Titillium Web", sans-serif;
-  color: var(--color-light-gray);
-  font-weight: 300;
+  font-family: Barlow, sans-serif;
+  font-weight: 400;
   line-height: 1.7;
+  color: var(--cor_primaria_dark);
 }
 
 body {
-  background-color: var(--color-hard-gray);
-  color: var(--color-light-gray);
+  background: url("../../public/noise.png") repeat fixed, var(--cor_primaria_light_gray);
+  /* color: var(--color-light-gray); */
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  font-size: 1.5rem;
+}
+
+p {
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+h1{
+  border-bottom: 1px solid #000;
+    font-family: Jost, sans-serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1;
+    margin: 30px 0 20px;
+    padding-bottom: 30px;
+    position: relative;
+    width: 100%;
 }
 
 body::-webkit-scrollbar {
@@ -46,7 +62,7 @@ body::-webkit-scrollbar {
   background: transparent;
 }
 
-.title {
+/* .title {
   font-family: var(--font-title-primary);
   font-size: 6vw;
   color: var(--color-title-primary);
@@ -54,13 +70,13 @@ body::-webkit-scrollbar {
   line-height: 1;
   margin-bottom: 2rem;
   width: 100%;
-}
+} */
 
-.subtitle {
+/* .subtitle {
   text-align: center;
-}
+} */
 
-.menu_social {
+/* .menu_social {
   display: flex;
   gap: 1.5rem;
   justify-content: center;
@@ -86,22 +102,12 @@ body::-webkit-scrollbar {
 
 .menu_social a:hover {
   color: var(--color-title-primary);
-}
+} */
 
-.container_project,
-.container_project_list,
-.container_contact {
-  background: url("../../public/noise.png"), var(--cor_primaria_light_gray);
-  display: grid;
-  grid-template-columns: var(--grid_nav_width) repeat(2, 2fr);
-  /* color: #f0f0f0; */
-  min-height: 100vh;
-  width: 100vw;
-}
 
 
 @media only screen and (min-width: 1024px) {
-  .title {
+  /* .title {
     font-size: 5vw;
-  }
+  } */
 }
