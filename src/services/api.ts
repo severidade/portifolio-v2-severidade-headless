@@ -11,7 +11,9 @@ export async function getProjetos(): Promise<ProjetoCompleto[]> {
     throw new Error("Variável VITE_WP_API_URL não encontrada no .env.local");
   }
 
-  const response = await fetch(`${API_URL}/projetos?per_page=100`);
+  const response = await fetch(
+    `${API_URL}/projetos?per_page=100&orderby=menu_order&order=asc`
+  );
 
   if (!response.ok) {
     throw new Error(`Erro na API (${response.status}): ${response.statusText}`);

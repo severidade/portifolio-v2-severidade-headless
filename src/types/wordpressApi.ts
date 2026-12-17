@@ -4,17 +4,21 @@ export interface CampoSCFSource<T = unknown> {
   formatted_value: T;
 }
 
-export type ImagemACF =
+export interface TamanhosImagemWP {
+  thumbnail?: string;
+  medium?: string;
+  medium_large?: string;
+  large?: string;
+}
+
+export type TamanhoImagemWP = keyof TamanhosImagemWP;
+
+export type ImagemWP =
   | string
   | false
   | {
       url?: string;
-      sizes?: {
-        thumbnail?: string;
-        medium?: string;
-        medium_large?: string;
-        large?: string;
-      };
+      sizes?: TamanhosImagemWP;
     };
 
 export interface ProjetoWP {
@@ -29,9 +33,9 @@ export interface ProjetoWP {
   acf?: {
     destacar_na_home?: boolean;
     destacar_na_home_source?: CampoSCFSource<boolean>;
-    imagem_avatar?: ImagemACF;
+    imagem_avatar?: ImagemWP;
     imagem_avatar_source?: CampoSCFSource<string | false>;
-    imagem_principal?: ImagemACF;
+    imagem_principal?: ImagemWP;
     imagem_principal_source?: CampoSCFSource<string | false>;
     lead?: string;
     lead_source?: CampoSCFSource<string>;
@@ -50,8 +54,8 @@ export type ProjetoCompleto = ProjetoWP & {
     rendered: string;
   };
   acf?: ProjetoWP["acf"] & {
-    imagem?: ImagemACF;
-    capa?: ImagemACF;
+    imagem?: ImagemWP;
+    capa?: ImagemWP;
   };
   _embedded?: {
     "wp:featuredmedia"?: Array<{

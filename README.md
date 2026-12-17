@@ -17,6 +17,19 @@ Nova Versão do portfólio pessoal de **Marco Severo**, desenvolvida em **React*
 - **Deploy Automático:** GitHub Actions via FTP para hospedagem cPanel (HostGator)
 
 ---
+## Plugins do WordPress (CMS Headless)
+
+Plugins ativos no painel administrativo (`https://cms.severidade.com.br`) responsáveis pela modelagem de dados, ordenação, segurança e SEO:
+
+| Plugin | Versão | Finalidade |
+| :--- | :--- | :--- |
+| **Secure Custom Fields (SCF)** | `6.9.10` | Criação do Custom Post Type `projetos` e dos campos personalizados expostos via REST API |
+| **Simple Custom Post Order** | `2.9.2` | Ordenação manual (*drag and drop*) da listagem de projetos (`orderby=menu_order&order=asc`) |
+| **WPCode Lite** | `2.4.3` | Gerenciamento de snippets PHP e cabeçalhos (ex.: CORS) fora do `functions.php` do tema |
+| **Really Simple Security** | `9.8.5` | Hardening do WordPress, 2FA, proteção de login, detecção de vulnerabilidades e SSL |
+| **WPS Limit Login** | `1.5.9.5` | Bloqueio de tentativas repetidas de login por endereço IP |
+| **Yoast SEO** | `29.0` | Otimização SEO on-page e geração de sitemaps XML |
+
 
 ## Estrutura do Projeto
 
