@@ -1,13 +1,14 @@
 // Funções responsáveis por tratar os campos customizados oriundos do plugin ACF/SCF
 
 import type {
-  ImagemACF,
+  ImagemWP,
+  TamanhoImagemWP,
   ProjetoCompleto,
   SocialLinksWP,
   SocialLinkItem,
 } from "../types/wordpressApi";
 
-export function extrairUrlImagem(campo?: ImagemACF): string | undefined {
+export function extrairUrlImagem(campo?: ImagemWP): string | undefined {
   if (!campo) return undefined;
   if (typeof campo === "string") return campo;
   return campo.url;
@@ -29,21 +30,38 @@ export function extrairUrlLink(campo: unknown): string | undefined {
   return undefined;
 }
 
-export function getAvatar150(campo?: ImagemACF): string | undefined {
+/**
+ * GtAvatar Retorna a imagem vinda do ACF/SCF do campo Avatar (padrão: thumbnail 150×150 px).
+ *
+ * Lembrando que toda imagem salva no WordPress gera automaticamente estes formatos:
+ * - thumbnail — geralmente 150×150 px (recorte quadrado).
+ * - medium — geralmente até 300×300 px (mantendo a proporção da imagem original).
+ * - medium_large — até 768 px de largura (proporcional).
+ * - large — geralmente até 1024×1024 px (proporcional).
+ * - url (original / full) — a imagem exatamente no tamanho em que foi enviada.
+ */
+
+export function getAvatar(
+  campo?: ImagemWP,
+  tamanho: TamanhoImagemWP = "thumbnail"
+): string | undefined {
   if (!campo) return undefined;
 
-  if (typeof campo === "object" && campo.sizes?.thumbnail) {
-    return campo.sizes.thumbnail;
+  if (typeof campo === "object" && campo.sizes?.[tamanho]) {
+    return campo.sizes[tamanho];
   }
 
   const urlOriginal = extrairUrlImagem(campo);
   if (!urlOriginal) return undefined;
 
-  if (/-150x150\.[^.?]+(\?.*)?$/i.test(urlOriginal)) {
-    return urlOriginal;
+  if (tamanho === "thumbnail") {
+    if (/-150x150\.[^.?]+(\?.*)?$/i.test(urlOriginal)) {
+      return urlOriginal;
+    }
+    return urlOriginal.replace(/(\.[^.?]+)(\?.*)?$/, "-150x150$1$2");
   }
 
-  return urlOriginal.replace(/(\.[^.?]+)(\?.*)?$/, "-150x150$1$2");
+  return urlOriginal;
 }
 
 export function getImagemPrincipal(
