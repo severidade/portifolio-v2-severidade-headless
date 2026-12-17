@@ -11,7 +11,7 @@ import {
 
 import {
   extrairUrlImagem,
-  getAvatar150,
+  getAvatar,
   getImagemPrincipal,
   extrairUrlLink,
 } from "../utils/customFields";
@@ -40,9 +40,7 @@ export default function Project() {
     const urlOriginal = garantirUrlAbsoluta(
       extrairUrlImagem(projeto.acf?.imagem_avatar)
     );
-    const urlThumb = garantirUrlAbsoluta(
-      getAvatar150(projeto.acf?.imagem_avatar)
-    );
+    const urlThumb = garantirUrlAbsoluta(getAvatar(projeto.acf?.imagem_avatar));
     const urlAtual = window.location.href;
 
     const aplicarMetaTags = (imagemFinal: string) => {
