@@ -3,7 +3,7 @@
 }
 
 .project_list_content {
-  background-color: olive;
+  /* background-color: olive; */
 }
 
 .project_item {
@@ -29,6 +29,7 @@
   position: absolute;
   inset: 0; /* equivale a top: 0; right: 0; bottom: 0; left: 0; */
   /* background: rgba(238, 130, 238, 0.226); */
+  /* background: tomato; */
   z-index: 1;
 }
 
@@ -39,9 +40,9 @@
 
 .project_description {
   position: relative;
-  z-index: 2;
+  /* z-index: 2; */
   cursor: text;
-  background-color: tan;
+  /* background-color: tan; */
 }
 
 .container_project_avatar {
