@@ -31,7 +31,7 @@ export default function Projects() {
 
   return (
     <section className="project_list_container">
-      <h1 className="title">Projetos</h1>
+      {/* <h1 className="title">Projetos</h1> */}
       {/* Somente para controle do retorno da api talvez remova */}
       {carregando && <p className="subtitle">Carregando projetos...</p>}
 
@@ -52,13 +52,13 @@ export default function Projects() {
               const rotaProjeto = projeto.slug || String(projeto.id);
 
               const avatarOriginal = extrairUrlImagem(
-                projeto.acf?.imagem_avatar
+                projeto.acf?.imagem_avatar,
               );
 
               // Ao chamar getAvatar(), informe o tamanho desejado: "thumbnail", "medium", "medium_large" ou "large" (padrão: "thumbnail"). Caso o tamanho não exista, retorna a URL original.
               const avatarThumb = getAvatar(
                 projeto.acf?.imagem_avatar,
-                "medium_large"
+                "medium_large",
               );
 
               return (
@@ -92,6 +92,7 @@ export default function Projects() {
                     <h3 className="project_title">
                       <Link
                         to={`/projetos/${rotaProjeto}`}
+                        // nao remover essa classe
                         className="project_card_link"
                         dangerouslySetInnerHTML={{
                           __html: projeto.title.rendered,
