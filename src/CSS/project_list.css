@@ -2,7 +2,7 @@
   /* border: solid 2px gold; */
   display: grid;
   grid-template-columns: var(--grid_nav_width) repeat(2, 2fr);
-  min-height: 100vh;
+  /* min-height: 100vh; */
   width: 100vw;
 }
 
@@ -12,6 +12,7 @@
   display: grid;
   gap: var(--grid_gap);
   padding: var(--grid_gap);
+  /* align-content: start; */
 }
 
 .project_item {
@@ -71,6 +72,11 @@
   object-fit: cover;
   position: center;
   display: block;
+}
+
+.project_description_alert{
+  color: red;
+  font-weight: 900;
 }
 
 @media screen and (min-width: 480px) and (max-width: 899px) {

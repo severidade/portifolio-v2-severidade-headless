@@ -45,6 +45,8 @@ export interface ProjetoWP {
     link_do_site_source?: CampoSCFSource<string>;
     video_principal?: string;
     video_principal_source?: CampoSCFSource<string>;
+    resumo?: string;
+    resumo_source?: CampoSCFSource<string>;
     [key: string]: unknown;
   };
 }
