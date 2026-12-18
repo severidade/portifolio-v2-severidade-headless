@@ -100,7 +100,7 @@ export default function Projects() {
                       />
                     </h3>
 
-                    {projeto.acf?.lead ? (
+                    {/* {projeto.acf?.lead ? (
                       <p className="project_description">{projeto.acf.lead}</p>
                     ) : (
                       projeto.excerpt?.rendered && (
@@ -111,6 +111,33 @@ export default function Projects() {
                           }}
                         />
                       )
+                    )} */}
+
+                    {/* {projeto.acf?.resumo ? (
+                      <p className="project_description">
+                        {projeto.acf.resumo}
+                      </p>
+                    ) : projeto.acf?.lead ? (
+                      <p className="project_description">{projeto.acf.lead}</p>
+                    ) : (
+                      projeto.excerpt?.rendered && (
+                        <div
+                          className="project_description"
+                          dangerouslySetInnerHTML={{
+                            __html: projeto.excerpt.rendered,
+                          }}
+                        />
+                      )
+                    )} */}
+                    {projeto.acf?.resumo ? (
+                      <p className="project_description">
+                        {projeto.acf.resumo}
+                      </p>
+                    ) : (
+                      <p className="project_description_alert">
+                        ⚠️ Administrador: lembre-se de preencher o campo Resumo
+                        deste projeto no WordPress.
+                      </p>
                     )}
 
                     <span className="project_cta" aria-hidden="true">
