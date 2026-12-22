@@ -14,10 +14,10 @@ export default function ProjectCard({ projeto }: ProjectCardProps) {
 
   return (
     <li key={projeto.id} className={styles.project_item}>
-      <div className="container_project_avatar ">
+      <div className={styles.container_project_avatar}>
         {avatarThumb ? (
           <img
-            className="avatar_project"
+            className={styles.avatar_project}
             src={avatarThumb}
             alt={projeto.title.rendered}
             onError={(e) => {
