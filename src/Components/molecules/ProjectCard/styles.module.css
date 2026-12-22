@@ -1,0 +1,64 @@
+.project_item {
+  background-color: var(--cor_primaria_light);
+  padding: var(--inner_gap);
+  width: 100%;
+  position: relative; /* Limita o tamanho do link ao tamanho deste card */
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  cursor: pointer;
+}
+
+.project_title {
+  padding: 20px 0 10px;
+  font-size: 1.7em;
+  font-weight: bold;
+}
+
+.project_card_link::after {
+  content: "";
+  position: absolute;
+  inset: 0; /* equivale a top: 0; right: 0; bottom: 0; left: 0; */
+  /* background: rgba(238, 130, 238, 0.226); */
+  /* background: tomato; */
+  z-index: 1;
+}
+
+.project_cta {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 2;
+}
+
+.project_item:hover .project_cta,
+.project_item:focus-within .project_cta {
+  background: lightblue;
+}
+
+.project_description {
+  position: relative;
+  /* z-index: 2; */
+  cursor: text;
+  /* background-color: tan; */
+}
+
+.container_project_avatar {
+  /* border: solid 3px white; */
+  width: 100%;
+  height: 153px;
+  overflow: hidden;
+}
+
+.avatar_project {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: center;
+  display: block;
+}
+
+.project_description_alert{
+  color: red;
+  font-weight: 900;
+}

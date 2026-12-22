@@ -1,0 +1,34 @@
+.project_list_content {
+  grid-column: 2 / 4;
+  display: grid;
+  gap: var(--grid_gap);
+  padding: var(--grid_gap);
+}
+
+.project_item_empty {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+@media screen and (min-width: 480px) and (max-width: 899px) {
+  .project_list_content {
+    grid-template-columns: 1fr 1fr;
+    grid-column-gap: var(--grid_gap);
+    grid-row-gap: calc(var(--grid_gap) * 2);
+    width: 100%;
+  }
+}
+
+@media screen and (min-width: 900px) and (max-width: 1350px) {
+  .project_list_content {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    padding: calc(var(--grid_gap) * 2);
+  }
+}
+
+@media screen and (min-width: 1351px) {
+  .project_list_content {
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    padding: 10vh;
+  }
+}
