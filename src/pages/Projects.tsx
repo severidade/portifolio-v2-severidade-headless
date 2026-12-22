@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getProjetos } from "../services/api";
 import { atualizarMetaTag } from "../utils/seo";
-import "../CSS/project_list.css";
 import ProjectList from "../Components/organisms/ProjectList";
 
 export default function Projects() {
