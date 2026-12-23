@@ -53,68 +53,62 @@ export default function Home() {
   }, [projetos, projetosDestaque]);
 
   return (
-    <>
-      <main style={{ width: "100%" }}>
-        <section
-          style={{
-            textAlign: "center",
-            paddingInline: "1.5rem",
-            maxWidth: "720px",
-            marginInline: "auto",
-          }}
-        >
-          {carregando && <p className="subtitle">Carregando...</p>}
+    <section className="home_container">
+      <div className="home_content">
+        {carregando && <p className="subtitle">Carregando...</p>}
 
-          {erro && (
-            <p className="subtitle" style={{ color: "#ff6b6b" }}>
-              {erro}
-            </p>
-          )}
+        {erro && (
+          <p className="subtitle" style={{ color: "#ff6b6b" }}>
+            {erro}
+          </p>
+        )}
 
-          {!carregando && !erro && !homeData && (
-            <p className="subtitle">Página "home" não encontrada na API.</p>
-          )}
+        {!carregando && !erro && !homeData && (
+          <p className="subtitle">Página "home" não encontrada na API.</p>
+        )}
 
-          {!carregando && !erro && homeData && (
-            <>
-              <h1
-                className="title"
-                dangerouslySetInnerHTML={{ __html: homeData.title.rendered }}
+        {!carregando && !erro && homeData && (
+          <>
+            <h1
+              className="title"
+              dangerouslySetInnerHTML={{ __html: homeData.title.rendered }}
+            />
+
+            {homeData.content?.rendered && (
+              <div
+                className="subtitle"
+                dangerouslySetInnerHTML={{
+                  __html: homeData.content.rendered,
+                }}
               />
+            )}
 
-              {homeData.content?.rendered && (
-                <div
-                  className="subtitle"
-                  dangerouslySetInnerHTML={{
-                    __html: homeData.content.rendered,
-                  }}
-                />
-              )}
+            {projetosDestaque.length > 0 && (
+              <ProjectList
+                projetos={projetosDestaque}
+                variant={homeData.slug}
+              />
+            )}
 
-              {projetosDestaque.length > 0 && (
-                <ProjectList projetos={projetosDestaque} />
-              )}
-
-              <div style={{ marginTop: "2.4rem" }}>
-                <Link
-                  to="/projetos"
-                  style={{
-                    display: "inline-block",
-                    padding: "0.9rem 2rem",
-                    borderRadius: "6px",
-                    border: "1px solid var(--color-title-primary)",
-                    color: "var(--color-title-primary)",
-                    fontWeight: 600,
-                    textDecoration: "none",
-                  }}
-                >
-                  Ver todos os projetos →
-                </Link>
-              </div>
-            </>
-          )}
-        </section>
-      </main>
-    </>
+            <div style={{ marginTop: "2.4rem" }}>
+              <Link
+                to="/projetos"
+                style={{
+                  display: "inline-block",
+                  padding: "0.9rem 2rem",
+                  borderRadius: "6px",
+                  border: "1px solid var(--color-title-primary)",
+                  color: "var(--color-title-primary)",
+                  fontWeight: 600,
+                  textDecoration: "none",
+                }}
+              >
+                Ver todos os projetos →
+              </Link>
+            </div>
+          </>
+        )}
+      </div>
+    </section>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "react-router-dom";
 import { getProjetos } from "../services/api";
 import { atualizarMetaTag } from "../utils/seo";
 import ProjectList from "../Components/organisms/ProjectList";
@@ -27,17 +28,29 @@ export default function Projects() {
     atualizarMetaTag("name", "twitter:image", "");
   }, []);
 
+  const { pathname } = useLocation(); // retorna "/projetos"
+  const pageSlug = pathname.replace(/^\//, ""); // transforma em "projetos"
+
+  useEffect(() => {
+    console.log("pega o endereço:", pathname);
+    console.log("remove a :", pageSlug);
+  }, [pathname, pageSlug]);
+
   return (
     <section className="project_list_container">
-      {carregando && <p className="subtitle">Carregando projetos...</p>}
+      <div className="projects_content">
+        {carregando && <p className="subtitle">Carregando projetos...</p>}
 
-      {erro && (
-        <p className="subtitle" style={{ color: "#ff6b6b" }}>
-          {erro}
-        </p>
-      )}
+        {erro && (
+          <p className="subtitle" style={{ color: "#ff6b6b" }}>
+            {erro}
+          </p>
+        )}
 
-      {!carregando && !erro && <ProjectList projetos={projetos} />}
+        {!carregando && !erro && (
+          <ProjectList projetos={projetos} variant={pageSlug} />
+        )}
+      </div>
     </section>
   );
 }
