@@ -1,9 +1,9 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getPaginaBySlug, getProjetos } from "../services/api";
 import { atualizarMetaTag } from "../utils/seo";
 import ProjectList from "../Components/organisms/ProjectList";
+import CtaLink from "../Components/atoms/CtaLink";
 
 export default function Home() {
   const {
@@ -90,22 +90,9 @@ export default function Home() {
               />
             )}
 
-            <div style={{ marginTop: "2.4rem" }}>
-              <Link
-                to="/projetos"
-                style={{
-                  display: "inline-block",
-                  padding: "0.9rem 2rem",
-                  borderRadius: "6px",
-                  border: "1px solid var(--color-title-primary)",
-                  color: "var(--color-title-primary)",
-                  fontWeight: 600,
-                  textDecoration: "none",
-                }}
-              >
-                Ver todos os projetos →
-              </Link>
-            </div>
+            <CtaLink to="/projetos" variant="primary">
+              Ver todos os projetos →
+            </CtaLink>
           </>
         )}
       </div>
