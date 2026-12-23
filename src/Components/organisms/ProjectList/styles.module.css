@@ -1,8 +1,9 @@
-.project_list_content {
-  grid-column: 2 / 4;
+.project_list {
   display: grid;
-  gap: var(--grid_gap);
-  padding: var(--grid_gap);
+  width: 100%;
+  column-gap: var(--grid_gap);
+  /* row-gap: calc(var(--grid_gap) * 2); */
+  row-gap: var(--grid_gap);
 }
 
 .project_item_empty {
@@ -10,24 +11,23 @@
   text-align: center;
 }
 
+/* Tanto na home quanto no celular project list é disposto em 1 coluna */
+.project_list.home, .project_list.projetos { grid-template-columns: 1fr;}
+
+@media screen and (min-width: 480px) {
+  .project_list.home  { grid-template-columns: 1fr 1fr;}
+}
+
 @media screen and (min-width: 480px) and (max-width: 899px) {
-  .project_list_content {
-    grid-template-columns: 1fr 1fr;
-    grid-column-gap: var(--grid_gap);
-    grid-row-gap: calc(var(--grid_gap) * 2);
-    width: 100%;
-  }
+  .project_list.projetos  { grid-template-columns: 1fr 1fr;}
 }
 
 @media screen and (min-width: 900px) and (max-width: 1350px) {
-  .project_list_content {
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    padding: calc(var(--grid_gap) * 2);
-  }
+  .project_list.projetos  { grid-template-columns: 1fr 1fr 1fr 1fr;}
 }
 
 @media screen and (min-width: 1351px) {
-  .project_list_content {
+  .project_list.projetos  {
     grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
     padding: 10vh;
   }
